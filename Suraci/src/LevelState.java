@@ -10,7 +10,8 @@ public class LevelState extends GameState{
     }
 
     public void init() {
-        //tileMap = new TileMap(30);
+        tileMap = new TileMap(30);
+        tileMap.loadTiles("");
     }
     public void update() {}
     public void draw(Graphics2D g) {}
