@@ -11,13 +11,13 @@ import entity.Player;
 
 public class GamePanel extends JPanel implements Runnable{
     // SCREEN SETTINGS
-    final int originalTileSize = 24;// 24 x 24 tile
-    final int scale = 2;
-    public final int tileSize = originalTileSize * scale;// 48 x 48 tile
-    final int maxScreenCol = 16;
-    final int maxScreenRow = 12;
-    final int screenWidth = tileSize * maxScreenCol;//768 pixels
-    final int screenHeight = tileSize * maxScreenRow;//576 pixels
+    final int originalTileSize = 24;
+    final int scale = 4;
+    public final int tileSize = originalTileSize * scale;
+    final int maxScreenCol = 8;
+    final int maxScreenRow = 6;
+    final int screenWidth = tileSize * maxScreenCol;
+    final int screenHeight = tileSize * maxScreenRow;
     int FPS = 60; 
 
     KeyHandler keyH = new KeyHandler();
