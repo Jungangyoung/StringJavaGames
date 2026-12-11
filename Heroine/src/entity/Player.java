@@ -68,7 +68,7 @@ public class Player extends Entity{
                 x += speed;
             }
             spriteCounter++;
-            if(spriteCounter > 12) {
+            if(spriteCounter > 8) {
                 if(spriteNum == 1) {
                     spriteNum = 2;
                 }
