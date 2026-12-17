@@ -29,6 +29,8 @@ public class TileManager {
             tile[0].image = ImageIO.read(getClass().getResourceAsStream("/resources/img/tiles/0.png"));
             tile[1] = new Tile();
             tile[1].image = ImageIO.read(getClass().getResourceAsStream("/resources/img/tiles/1.png"));
+            tile[2] = new Tile();
+            tile[2].image = ImageIO.read(getClass().getResourceAsStream("/resources/img/tiles/2.png"));   
         }catch(IOException e){
             e.printStackTrace();
         }
