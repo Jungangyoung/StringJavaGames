@@ -90,20 +90,28 @@ public class Player extends Entity{
             pickUpObject(objIndex);
 
 
-            // IF COLLISION IS FALSE, PLAYER CAN MOVE
+            // IF COLLISION IS FALSE, PLAYER CAN MOVE, (BOADER CHECKING FIXED)
             if(collisionOn == false) {
                 switch (direction) {
                     case "up":
+                        if(worldY >0) {
                         worldY -= speed;                        
+                        }
                         break;                
                     case "down":
+                        if(worldY < gp.tileSize*50){
                         worldY += speed;
+                        }
                         break;
                     case "left":
+                        if(worldX >0) {
                         worldX -= speed;
+                        }
                         break;
                     case "right":
+                        if(worldX < gp.tileSize*50){
                         worldX += speed;
+                        }
                         break;
                 }
             }
