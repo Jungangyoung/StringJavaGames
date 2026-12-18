@@ -18,7 +18,7 @@ public class Player extends Entity{
     public final int screenX;
     public final int screenY;
 
-    int hasKey = 0;
+    public int hasKey = 0;
 
     public Player (GamePanel gp, KeyHandler keyH) {
 
@@ -99,7 +99,7 @@ public class Player extends Entity{
                         }
                         break;                
                     case "down":
-                        if(worldY < gp.tileSize*50){
+                        if(worldY < gp.WorldHeight){
                         worldY += speed;
                         }
                         break;
@@ -109,7 +109,7 @@ public class Player extends Entity{
                         }
                         break;
                     case "right":
-                        if(worldX < gp.tileSize*50){
+                        if(worldX < gp.WorldWidth){
                         worldX += speed;
                         }
                         break;
@@ -134,16 +134,24 @@ public class Player extends Entity{
             String objectName = gp.obj[i].name;
             switch (objectName) {
                 case "Key":
+                    gp.playSE(0);
                     ++hasKey;
                     gp.obj[i] = null;
-                    System.out.println("hasKey:"+hasKey);
+                    //System.out.println("hasKey:"+hasKey);
+                    gp.ui.showMessage("You got a key!");
                     break;
                 case "Door":
                     if(hasKey > 0) {
+                        gp.playSE(0);
                         gp.obj[i] = null;
                         --hasKey;
                     }
-                    System.out.println("hasKey:"+hasKey);
+                    //System.out.println("hasKey:"+hasKey);
+                    break;
+                case "Crystal":
+                    gp.playSE(0);
+                    speed += 3;
+                    gp.obj[i] = null;
                     break;
             }
         }
