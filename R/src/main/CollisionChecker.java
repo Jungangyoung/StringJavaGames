@@ -60,4 +60,14 @@ public class CollisionChecker {
         }
 
     }
+
+    public int checkObject(Entity entity, boolean player) {
+        int index = -1;
+        for(int i = 0; i < gp.obj.length; ++i) {
+            if(gp.obj[i] != null) {
+                return -1;
+            }
+        }
+        return index;
+    }
 }
