@@ -146,7 +146,7 @@ public class Player extends Entity{
                 } 
                 pixelCounter += speed;
 
-                if (pixelCounter == gp.tileSize) {//must can be divided into 5
+                if (pixelCounter >= gp.tileSize) {
                     moving = false;
                     pixelCounter = 0;
                 }
