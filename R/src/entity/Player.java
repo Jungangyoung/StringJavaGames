@@ -10,6 +10,7 @@ import javax.imageio.ImageIO;
 
 import main.GamePanel;
 import main.KeyHandler;
+import main.UtilityTool;
 
 public class Player extends Entity{
 
@@ -50,25 +51,30 @@ public class Player extends Entity{
         direction = "up";
     }
     public void getPlayerImage() {
-        try {
-
-            up1 = ImageIO.read(getClass().getResourceAsStream("/resources/img/player/arrow_up1.png"));
-            up2 = ImageIO.read(getClass().getResourceAsStream("/resources/img/player/arrow_up2.png"));
-            down1 = ImageIO.read(getClass().getResourceAsStream("/resources/img/player/arrow_down1.png"));
-            down2 = ImageIO.read(getClass().getResourceAsStream("/resources/img/player/arrow_down2.png"));
-            left1 = ImageIO.read(getClass().getResourceAsStream("/resources/img/player/arrow_left1.png"));
-            left2 = ImageIO.read(getClass().getResourceAsStream("/resources/img/player/arrow_left2.png"));
-            right1 = ImageIO.read(getClass().getResourceAsStream("/resources/img/player/arrow_right1.png"));
-            right2 = ImageIO.read(getClass().getResourceAsStream("/resources/img/player/arrow_right2.png"));
-
-        }catch(IOException e) {
-            e.printStackTrace();
-        }
-
+        
+        up1 = setup("arrow_up1");
+        up2 = setup("arrow_up2");
+        down1 = setup("arrow_down1");
+        down2 = setup("arrow_down2");
+        left1 = setup("arrow_left1");
+        left2 = setup("arrow_left2");
+        right1 = setup("arrow_right1");
+        right2 = setup("arrow_right2");
 
     }
 
+    public BufferedImage setup(String imageName) {
+        UtilityTool uTool = new UtilityTool();
+        BufferedImage image = null;
 
+        try {
+            image = ImageIO.read(getClass().getResourceAsStream("/resources/img/player/"+imageName+".png"));
+            image = uTool.scaleImage(image, gp.tileSize, gp.tileSize);
+        }catch(IOException e) {
+            e.printStackTrace();
+        }
+        return image;
+    }
     public void update() {
 
         if(moving == false) {
@@ -226,7 +232,7 @@ public class Player extends Entity{
                 }           
                 break;
         }
-        g2.drawImage(image, screenX, screenY, gp.tileSize, gp.tileSize, null);
+        g2.drawImage(image, screenX, screenY, null);
 
         //g2.setColor(Color.yellow); //draw the collisionShape
         //g2.drawRect(screenX + solidArea.x, screenY + solidArea.y, solidArea.width, solidArea.height);

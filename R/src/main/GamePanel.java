@@ -127,6 +127,12 @@ public class GamePanel extends JPanel implements Runnable{
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D)g;
         
+       
+        long drawStart = 0;
+        if(keyH.checkDrawTime == true) {
+            drawStart = System.nanoTime(); //[DEBUG]
+        }
+        
         tileM.draw(g2);
         
         //OBJECT
@@ -139,6 +145,15 @@ public class GamePanel extends JPanel implements Runnable{
         player.draw(g2);
         
         ui.draw(g2);
+
+        long drawEnd = 0;
+        if(keyH.checkDrawTime == true) {
+            drawEnd = System.nanoTime(); //[DEBUG]
+            long passed = drawEnd - drawStart;
+            g2.setColor(Color.MAGENTA);
+            g2.drawString("Draw Time: "+passed+" nanoSec", screenWidth/3, tileSize*maxScreenCol*3/4 - tileSize);
+        }
+        
 
         g2.dispose();
     }
