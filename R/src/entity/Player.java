@@ -1,5 +1,6 @@
 package entity;
 
+//import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
@@ -14,11 +15,12 @@ public class Player extends Entity{
 
     GamePanel gp;
     KeyHandler keyH;
-
     public final int screenX;
     public final int screenY;
-
     public int hasKey = 0;
+    int standCounter = 0;
+    boolean moving = false;
+    int pixelCounter = 0;
 
     public Player (GamePanel gp, KeyHandler keyH) {
 
@@ -29,12 +31,12 @@ public class Player extends Entity{
         screenY = gp.screenHeight/2 - (gp.tileSize/2);
 
         solidArea = new Rectangle();
-        solidArea.x = 36;
-        solidArea.y = 36;
+        solidArea.x = 1;//36
+        solidArea.y = 1;//36
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
-        solidArea.width = 24;
-        solidArea.height = 24;
+        solidArea.width = gp.tileSize - solidArea.x*2;//24
+        solidArea.height = gp.tileSize - solidArea.y*2;//24
         
         setDefaultValues();
         getPlayerImage();
@@ -42,9 +44,9 @@ public class Player extends Entity{
     }
 
     public void setDefaultValues() {
-        worldX = gp.tileSize * 23;
+        worldX = gp.tileSize * 20;
         worldY = gp.tileSize * 21;
-        speed = 5;
+        speed = 4;
         direction = "up";
     }
     public void getPlayerImage() {
@@ -68,64 +70,81 @@ public class Player extends Entity{
 
 
     public void update() {
-        if (keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true) {    
-            if(keyH.upPressed == true) {
-                direction = "up";
-            }
-            if(keyH.downPressed == true) {
-                direction = "down";
-            }
-            if(keyH.leftPressed == true) {
-                direction = "left";
-            }
-            if(keyH.rightPressed == true) {
-                direction = "right";
-            }
-            // CHECK TILE COLLISION
-            collisionOn = false;
-            gp.cChecker.checkTile(this);
 
-            // CHECK OBJECT COLLISION
-            int objIndex = gp.cChecker.checkObject(this, true);
-            pickUpObject(objIndex);
+        if(moving == false) {
+            if (keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true) {    
+                if(keyH.upPressed == true) {
+                    direction = "up";
+                }
+                if(keyH.downPressed == true) {
+                    direction = "down";
+                }
+                if(keyH.leftPressed == true) {
+                    direction = "left";
+                }
+                if(keyH.rightPressed == true) {
+                    direction = "right";
+                }
+                moving = true;
+                // CHECK TILE COLLISION
+                collisionOn = false;
+                gp.cChecker.checkTile(this);
 
-
-            // IF COLLISION IS FALSE, PLAYER CAN MOVE, (BOADER CHECKING FIXED)
-            if(collisionOn == false) {
-                switch (direction) {
+                // CHECK OBJECT COLLISION
+                int objIndex = gp.cChecker.checkObject(this, true);
+                pickUpObject(objIndex);
+            }
+            else{
+                ++standCounter;
+                if(standCounter == 10) {
+                    spriteNum = 2;
+                    standCounter = 0;
+                }
+            }
+        }
+        if (moving == true) {
+                // IF COLLISION IS FALSE, PLAYER CAN MOVE, (BOADER CHECKING FIXED)
+                if(collisionOn == false) {
+                    switch (direction) {
                     case "up":
                         if(worldY >0) {
-                        worldY -= speed;                        
+                            worldY -= speed;                        
                         }
                         break;                
                     case "down":
                         if(worldY < gp.WorldHeight){
-                        worldY += speed;
+                            worldY += speed;
                         }
                         break;
                     case "left":
                         if(worldX >0) {
-                        worldX -= speed;
+                            worldX -= speed;
                         }
                         break;
                     case "right":
                         if(worldX < gp.WorldWidth){
-                        worldX += speed;
+                            worldX += speed;
                         }
-                        break;
+                        break;            
+                    }
                 }
-            }
-            spriteCounter++;
-            if(spriteCounter > 8) {
-                if(spriteNum == 1) {
-                    spriteNum = 2;
+                spriteCounter++;
+                if(spriteCounter > 8) {
+                    if(spriteNum == 1) {
+                        spriteNum = 2;
+                    }
+                    else if(spriteNum == 2) {
+                        spriteNum = 1;
+                    }
+                    spriteCounter = 0;
+                } 
+                pixelCounter += speed;
+
+                if (pixelCounter == gp.tileSize) {//must can be divided into 5
+                    moving = false;
+                    pixelCounter = 0;
                 }
-                else if(spriteNum == 2) {
-                    spriteNum = 1;
-                }
-                spriteCounter = 0;
-            } 
-        }
+            }            
     }
 
     public void pickUpObject(int i) {
@@ -154,7 +173,7 @@ public class Player extends Entity{
                     break;
                 case "Crystal":
                     gp.playSE(0);
-                    speed += 3;
+                    speed += 2;
                     gp.obj[i] = null;
                     gp.ui.showMessage("You got speeded up!");
                     break;
@@ -209,7 +228,7 @@ public class Player extends Entity{
         }
         g2.drawImage(image, screenX, screenY, gp.tileSize, gp.tileSize, null);
 
-        //g2.setColor(java.awt.Color.RED); //draw the collisionShape
-        //g2.fillRect(screenX + solidArea.x, screenY + solidArea.y, solidArea.width, solidArea.height);
+        //g2.setColor(Color.yellow); //draw the collisionShape
+        //g2.drawRect(screenX + solidArea.x, screenY + solidArea.y, solidArea.width, solidArea.height);
     }
 }

@@ -76,20 +76,20 @@ public class UI {
         else {
         g2.setFont(arial_30);
         g2.setColor(Color.yellow);
-        g2.drawImage(keyImage, gp.tileSize/8, gp.tileSize/8, gp.tileSize/2, gp.tileSize/2, null);
-        g2.drawString("x "+ gp.player.hasKey, 60, 50);
-        g2.drawString("FPS = "+ gp.liveFPS, 25, 100);
+        g2.drawImage(keyImage, gp.tileSize/gp.scale, gp.tileSize/gp.scale, gp.tileSize/2, gp.tileSize/2, null);
+        g2.drawString("x "+ gp.player.hasKey, gp.tileSize*4/5, gp.tileSize*2/3);
+        g2.drawString("FPS = "+ gp.liveFPS, gp.tileSize/3, gp.tileSize*5/4);
     
         //TIME
         playTime += ((double)1/gp.FPS)/60;
-        g2.drawString("Time:"+ dFormat.format(playTime) + "Min", gp.tileSize*6, 50);
+        g2.drawString("Time:"+ dFormat.format(playTime) + "Min", gp.tileSize*gp.maxScreenCol, gp.tileSize/2 + 2);
         
         // MESSAGE
         if(messageOn == true) {
             g2.setFont(g2.getFont().deriveFont(25F));
-            g2.drawString(message, gp.tileSize/8, gp.tileSize*6 - 30);
+            g2.drawString(message, gp.tileSize/gp.scale, gp.tileSize*gp.maxScreenCol*2/3);
             ++messageCounter;
-            if(messageCounter > 120) {
+            if(messageCounter > 180) {
                 messageCounter = 0;
                 messageOn = false;
             }
