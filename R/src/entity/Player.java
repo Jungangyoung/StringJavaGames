@@ -145,6 +145,10 @@ public class Player extends Entity{
                         gp.playSE(0);
                         gp.obj[i] = null;
                         --hasKey;
+                        gp.ui.showMessage("You opened a door, yeah!");
+                    }
+                    else{
+                        gp.ui.showMessage("Find a key my dear knight!");
                     }
                     //System.out.println("hasKey:"+hasKey);
                     break;
@@ -152,6 +156,12 @@ public class Player extends Entity{
                     gp.playSE(0);
                     speed += 3;
                     gp.obj[i] = null;
+                    gp.ui.showMessage("You got speeded up!");
+                    break;
+                case "Chest":
+                    gp.ui.gameFinished = true;
+                    gp.stopMusic();
+                    gp.playSE(0);
                     break;
             }
         }

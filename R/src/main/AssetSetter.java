@@ -28,8 +28,8 @@ public class AssetSetter {
         gp.obj[3].worldY = 10 * gp.tileSize;
 
         gp.obj[4] = new OBJ_Chest();
-        gp.obj[4].worldX = 45 * gp.tileSize;
-        gp.obj[4].worldY = 20 * gp.tileSize;
+        gp.obj[4].worldX = 23 * gp.tileSize;
+        gp.obj[4].worldY = 25 * gp.tileSize;
 
         gp.obj[5] = new OBJ_Crystal();
         gp.obj[5].worldX = 22 * gp.tileSize;

@@ -28,7 +28,7 @@ public class GamePanel extends JPanel implements Runnable{
     public final int WorldWidth = tileSize * maxWorldCol;
     public final int WorldHeight = tileSize * maxWorldRow;
     
-    int FPS = 60;
+    public int FPS = 60;
     public int liveFPS = 0; 
 
     //SYSTEM
@@ -150,7 +150,6 @@ public class GamePanel extends JPanel implements Runnable{
     }
 
     public void stopMusic() {
-
         music.stop();
     }
     public void playSE(int i) {
