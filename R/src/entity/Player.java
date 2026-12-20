@@ -25,7 +25,7 @@ public class Player extends Entity{
 
     public Player (GamePanel gp, KeyHandler keyH) {
 
-        this.gp = gp;
+        this.gp = gp; //variable shadowing
         this.keyH = keyH;
 
         screenX = gp.screenWidth/2 - (gp.tileSize/2);
