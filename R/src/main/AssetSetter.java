@@ -1,5 +1,6 @@
 package main;
 
+import entity.NPC_Momo;
 import object.OBJ_Chest;
 import object.OBJ_Crystal;
 import object.OBJ_Door;
@@ -37,6 +38,8 @@ public class AssetSetter {
                 
     }
     public void setNPC() {
-        
+        gp.npc[0] = new NPC_Momo(gp);
+        gp.npc[0].worldX = gp.tileSize * 20;
+        gp.npc[0].worldY = gp.tileSize * 20;
     }
 }

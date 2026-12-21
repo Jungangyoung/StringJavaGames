@@ -1,8 +1,6 @@
 package entity;
 
-//import java.awt.Color;
 import java.awt.Graphics2D;
-import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 
 import main.GamePanel;
@@ -15,9 +13,6 @@ public class Player extends Entity{
     public final int screenX;
     public final int screenY;
     public int hasKey = 0;
-    int standCounter = 0;
-    boolean moving = false;
-    int pixelCounter = 0;
 
     public Player (GamePanel gp, KeyHandler keyH) {
         super(gp);
@@ -27,14 +22,6 @@ public class Player extends Entity{
         screenX = gp.screenWidth/2 - (gp.tileSize/2);
         screenY = gp.screenHeight/2 - (gp.tileSize/2);
 
-        solidArea = new Rectangle();
-        solidArea.x = 1;//36
-        solidArea.y = 1;//36
-        solidAreaDefaultX = solidArea.x;
-        solidAreaDefaultY = solidArea.y;
-        solidArea.width = gp.tileSize - solidArea.x*2;//24
-        solidArea.height = gp.tileSize - solidArea.y*2;//24
-        
         setDefaultValues();
         getPlayerImage();
 
@@ -84,6 +71,10 @@ public class Player extends Entity{
                 // CHECK OBJECT COLLISION
                 int objIndex = gp.cChecker.checkObject(this, true);
                 pickUpObject(objIndex);
+
+                // CHECK NPC COLLISION
+                int npcIndex = gp.cChecker.checkEntity(this, gp.npc);
+                interactNPC(npcIndex);
             }
             else{
                 ++standCounter;
@@ -174,6 +165,12 @@ public class Player extends Entity{
                     gp.playSE(0);
                     break;
             }
+        }
+    }
+
+    public void interactNPC(int i){
+        if(i != -1) {
+            System.out.println("You bumped into an NPC!");
         }
     }
 
