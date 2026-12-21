@@ -5,6 +5,7 @@ following tutorials on yt
 20.12
 
 Added game Pause State, learned java vatiable naming and shadowing more.
+CodeCleaning
 
 19.12
 
