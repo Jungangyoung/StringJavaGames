@@ -13,7 +13,7 @@ public class OBJ_Chest extends SuperObject{
 
         name = "Chest";
         try {
-            image = ImageIO.read(getClass().getResourceAsStream("/resources/objects/chest.png"));
+            image = ImageIO.read(getClass().getResourceAsStream("/resources/img/objects/chest.png"));
             uTool.scaleImage(image, gp.tileSize, gp.tileSize);
         }catch(IOException e) {
             e.printStackTrace();

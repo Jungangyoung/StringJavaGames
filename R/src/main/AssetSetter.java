@@ -36,4 +36,7 @@ public class AssetSetter {
         gp.obj[5].worldY = 20 * gp.tileSize;
                 
     }
+    public void setNPC() {
+        
+    }
 }

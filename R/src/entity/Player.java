@@ -4,17 +4,13 @@ package entity;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
-
-import javax.imageio.ImageIO;
 
 import main.GamePanel;
 import main.KeyHandler;
-import main.UtilityTool;
+
 
 public class Player extends Entity{
 
-    GamePanel gp;
     KeyHandler keyH;
     public final int screenX;
     public final int screenY;
@@ -24,8 +20,8 @@ public class Player extends Entity{
     int pixelCounter = 0;
 
     public Player (GamePanel gp, KeyHandler keyH) {
-
-        this.gp = gp; //variable shadowing
+        super(gp);
+        
         this.keyH = keyH;
 
         screenX = gp.screenWidth/2 - (gp.tileSize/2);
@@ -52,29 +48,18 @@ public class Player extends Entity{
     }
     public void getPlayerImage() {
         
-        up1 = setup("arrow_up1");
-        up2 = setup("arrow_up2");
-        down1 = setup("arrow_down1");
-        down2 = setup("arrow_down2");
-        left1 = setup("arrow_left1");
-        left2 = setup("arrow_left2");
-        right1 = setup("arrow_right1");
-        right2 = setup("arrow_right2");
+        up1 = setup("/player/arrow_up1");
+        up2 = setup("/player/arrow_up2");
+        down1 = setup("/player/arrow_down1");
+        down2 = setup("/player/arrow_down2");
+        left1 = setup("/player/arrow_left1");
+        left2 = setup("/player/arrow_left2");
+        right1 = setup("/player/arrow_right1");
+        right2 = setup("/player/arrow_right2");
 
     }
 
-    public BufferedImage setup(String imageName) {
-        UtilityTool uTool = new UtilityTool();
-        BufferedImage image = null;
-
-        try {
-            image = ImageIO.read(getClass().getResourceAsStream("/resources/img/player/"+imageName+".png"));
-            image = uTool.scaleImage(image, gp.tileSize, gp.tileSize);
-        }catch(IOException e) {
-            e.printStackTrace();
-        }
-        return image;
-    }
+    
     public void update() {
 
         if(moving == false) {

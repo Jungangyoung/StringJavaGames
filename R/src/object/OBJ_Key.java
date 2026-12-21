@@ -12,7 +12,7 @@ public class OBJ_Key extends SuperObject{
 
         name = "Key";
         try {
-            image = ImageIO.read(getClass().getResourceAsStream("/resources/objects/key.png"));
+            image = ImageIO.read(getClass().getResourceAsStream("/resources/img/objects/key.png"));
             uTool.scaleImage(image, gp.tileSize, gp.tileSize);
         }catch(IOException e) {
             e.printStackTrace();

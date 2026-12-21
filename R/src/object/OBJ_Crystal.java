@@ -12,7 +12,7 @@ public class OBJ_Crystal extends SuperObject{
 
         name = "Crystal";
         try {
-            image = ImageIO.read(getClass().getResourceAsStream("/resources/objects/crystal.png"));
+            image = ImageIO.read(getClass().getResourceAsStream("/resources/img/objects/crystal.png"));
             uTool.scaleImage(image, gp.tileSize, gp.tileSize);
         }catch(IOException e) {
             e.printStackTrace();
