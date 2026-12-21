@@ -2,6 +2,10 @@
 WorkingOn...
 following tutorials on yt
 
+21.12
+
+setup npc moving and entity collide systems
+
 20.12
 
 Added game Pause State, learned java vatiable naming and shadowing more.
