@@ -4,6 +4,8 @@ following tutorials on yt
 
 21.12
 
+collide to have dialogue, fixed collide system.
+
 setup npc moving and entity collide systems
 
 20.12
