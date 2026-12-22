@@ -4,6 +4,9 @@ following tutorials on yt
 
 21.12
 
+coordinate system do not need collide system do we? (thoughts
+
+
 collide to have dialogue, fixed collide system.
 
 setup npc moving and entity collide systems
