@@ -15,6 +15,7 @@ public class NPC_Momo extends Entity{
         speed = 2;
 
         getImage();
+        setDialogue();
     }
     public void getImage() {
         
@@ -28,6 +29,12 @@ public class NPC_Momo extends Entity{
         right2 = setup("/npc/momo_right2");
 
     }
+
+    public void setDialogue() {
+        dialogues[0] = "(^ö^) I love hanging around here.";
+        dialogues[1] = "Oh I forgot that I am myself a fish.";
+    }
+
     public void setAction() {
             ++actionLockCounter;
             if(actionLockCounter >= 120) {
@@ -48,5 +55,27 @@ public class NPC_Momo extends Entity{
                 actionLockCounter = 0;
                 moving = true;             
             }       
+    }
+    public void speak() {
+        if(dialogues[dialogueIndex] == null) {
+            dialogueIndex = 0;
+        }
+        gp.ui.currentDialogue = dialogues[dialogueIndex];
+        ++dialogueIndex;
+        
+        switch (gp.player.direction) {
+            case "up":
+                direction = "down";
+                break;
+            case "down":
+                direction = "up";
+                break;
+            case "left":
+                direction = "right";
+                break;
+            case "right":
+                direction = "left";
+                break;          
+        }
     }  
 }

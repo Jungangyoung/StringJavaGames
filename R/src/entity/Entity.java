@@ -28,6 +28,9 @@ public class Entity {
     boolean moving = false;
     int pixelCounter = 0;
 
+    String dialogues[] = new String[20];
+    int dialogueIndex = 0;
+
     public Entity(GamePanel gp) {
         this.gp = gp;
         solidArea = new Rectangle();
@@ -38,18 +41,16 @@ public class Entity {
         solidArea.width = gp.tileSize - solidArea.x*2;
         solidArea.height = gp.tileSize - solidArea.y*2;
     }
-    public void setAction() {
-        //override
-    }
+    public void setAction() {}
+    public void speak() {}
     public void update() {
         if(moving == false) {
             setAction();
         }
-        // CHECK TILE COLLISION
         collisionOn = false;
         gp.cChecker.checkTile(this);
         gp.cChecker.checkObject(this, false);
-        gp.cChecker.checkPlayer(this);    
+        gp.cChecker.checkPlayer(this);   
         if(moving == true) {
             if(collisionOn == false) {
                     switch (direction) {
@@ -74,8 +75,7 @@ public class Entity {
                         }
                         break;            
                     }
-                }
-                spriteCounter++;
+                    spriteCounter++;
                 if(spriteCounter > 8) {
                     if(spriteNum == 1) {
                         spriteNum = 2;
@@ -92,6 +92,12 @@ public class Entity {
                     pixelCounter = 0;
                 }
 
+            }
+            else {
+                moving = false;
+                pixelCounter = 0;
+            }
+                
         }    
     }
     public void draw(Graphics2D g2) {

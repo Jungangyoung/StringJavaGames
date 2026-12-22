@@ -1,5 +1,6 @@
 package main;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
@@ -20,6 +21,7 @@ public class UI {
     public String message = "";
     int messageCounter = 0;
     public boolean gameFinished = false;
+    public String currentDialogue = "";
 
     double playTime = 0;
     DecimalFormat dFormat = new DecimalFormat("#0.0");
@@ -41,13 +43,19 @@ public class UI {
         g2.setFont(arial_30);
         g2.setColor(Color.yellow);
 
+
+        // PLAY STATE
         if(gp.gameState == gp.playState) {
 
         }
+        // PAUSE STATE
         if(gp.gameState == gp.pauseState) {
             drawPauseScreen();
         }
-
+        // DIALOGUE STATE
+        if(gp.gameState == gp.dialogueState) {
+            drawDialogueScreen();
+        }
         if(gameFinished == true) {
 
             g2.setFont(arial_30);
@@ -86,9 +94,9 @@ public class UI {
         }else {
             g2.setFont(arial_30);
             g2.setColor(Color.yellow);
-            g2.drawImage(keyImage, gp.tileSize/gp.scale, gp.tileSize/gp.scale, gp.tileSize/2, gp.tileSize/2, null);
-            g2.drawString("x "+ gp.player.hasKey, gp.tileSize*4/5, gp.tileSize*2/3);
-            g2.drawString("FPS = "+ gp.liveFPS, gp.tileSize/3, gp.tileSize*5/4);
+            g2.drawImage(keyImage, gp.tileSize/gp.scale/16, gp.tileSize/gp.scale, gp.tileSize/2, gp.tileSize/2, null);
+            g2.drawString("x "+ gp.player.hasKey, gp.tileSize/2, gp.tileSize*2/3);
+            g2.drawString("FPS = "+ gp.liveFPS, gp.tileSize*50/8, gp.tileSize*23/4);
         
             //TIME
             playTime += ((double)1/gp.FPS)/60;
@@ -114,6 +122,32 @@ public class UI {
         int x = getXforCenteredText(text);
         int y = gp.screenHeight/2;
         g2.drawString(text, x, y);
+    }
+
+    public void drawDialogueScreen() {
+
+        // DIALOGUE WINDOW
+        int x = gp.tileSize;
+        int y = gp.tileSize/4;
+        int width = gp.screenWidth - gp.tileSize*2;
+        int height = gp.tileSize*2;
+        drawSubWindow(x, y, width, height);
+
+        g2.setFont(g2.getFont().deriveFont(Font.PLAIN, 26F));
+        x += gp.tileSize/4;
+        y += gp.tileSize/2;
+        g2.drawString(currentDialogue, x, y);
+    }
+
+    public void drawSubWindow(int x, int y, int width, int height) {
+        Color c = new Color(0,0,0,180);
+        g2.setColor(c);
+        g2.fillRoundRect(x, y, width, height, 35, 35);
+
+        c = new Color(255,255,255);
+        g2.setColor(c);
+        g2.setStroke(new BasicStroke(5));
+        g2.drawRoundRect(x+5, y+5, width-10, height-10, 25, 25);
     }
 
     public int getXforCenteredText(String text) {

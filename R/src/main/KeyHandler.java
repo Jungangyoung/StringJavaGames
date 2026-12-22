@@ -17,36 +17,49 @@ public class KeyHandler implements KeyListener{
     @Override
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
-        if(code == KeyEvent.VK_UP) {
-            upPressed = true;
-        }
-        if(code == KeyEvent.VK_DOWN) {
-            downPressed = true;
-        }
-        if(code == KeyEvent.VK_LEFT) {
-            leftPressed = true;
-        }
-        if(code == KeyEvent.VK_RIGHT) {
-            rightPressed = true;
-        }
-        if(code == KeyEvent.VK_P) {
-            if(gp.gameState == gp.playState) {
+
+        //PLAYSTATE
+        if(gp.gameState == gp.playState) {
+            if(code == KeyEvent.VK_UP) {
+                upPressed = true;
+            }
+            if(code == KeyEvent.VK_DOWN) {
+                downPressed = true;
+            }
+            if(code == KeyEvent.VK_LEFT) {
+                leftPressed = true;
+            }
+            if(code == KeyEvent.VK_RIGHT) {
+                rightPressed = true;
+            }
+            if(code == KeyEvent.VK_P) {
                 gp.gameState = gp.pauseState;
             }
-            else if(gp.gameState == gp.pauseState) {
+            if(code == KeyEvent.VK_T) {
+                if(checkDrawTime == false) {
+                    checkDrawTime = true;
+                }// DEBUG drawframes
+                else if(checkDrawTime == true) {
+                    checkDrawTime = false;
+                }
+            }
+        }
+        
+        //PAUSE STATE
+       else if(gp.gameState == gp.pauseState) {
+            if(code == KeyEvent.VK_P) {
                 gp.gameState = gp.playState;
             }
-        }
+       }
+           
 
-        //[DEBUG]
-        if(code == KeyEvent.VK_T) {
-            if(checkDrawTime == false) {
-                checkDrawTime = true;
+        //DIALOGUE STATE
+       else if(gp.gameState == gp.dialogueState) {
+            if(code == KeyEvent.VK_SPACE) {
+                gp.gameState = gp.playState;
             }
-            else if(checkDrawTime == true) {
-                checkDrawTime = false;
-            }
-        }
+       }
+       
     }
 
     @Override

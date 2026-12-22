@@ -47,87 +47,100 @@ public class Player extends Entity{
     }
 
     
-    public void update() {
+    
+public void update() {
 
-        if(moving == false) {
-            if (keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true) {    
-                if(keyH.upPressed == true) {
-                    direction = "up";
-                }
-                if(keyH.downPressed == true) {
-                    direction = "down";
-                }
-                if(keyH.leftPressed == true) {
-                    direction = "left";
-                }
-                if(keyH.rightPressed == true) {
-                    direction = "right";
-                }
-                moving = true;
-                // CHECK TILE COLLISION
-                collisionOn = false;
-                gp.cChecker.checkTile(this);
+    if(!moving) {
 
-                // CHECK OBJECT COLLISION
-                int objIndex = gp.cChecker.checkObject(this, true);
-                pickUpObject(objIndex);
+        if(keyH.upPressed || keyH.downPressed ||
+           keyH.leftPressed || keyH.rightPressed) {
 
-                // CHECK NPC COLLISION
-                int npcIndex = gp.cChecker.checkEntity(this, gp.npc);
-                interactNPC(npcIndex);
+            if(keyH.upPressed) {
+                direction = "up";
             }
-            else{
-                ++standCounter;
-                if(standCounter == 10) {
-                    spriteNum = 2;
-                    standCounter = 0;
-                }
+            else if(keyH.downPressed) {
+                direction = "down";
+            }
+            else if(keyH.leftPressed) {
+                direction = "left";
+            }
+            else if(keyH.rightPressed) {
+                direction = "right";
+            }
+
+            moving = true;
+        }
+        else {
+            standCounter++;
+
+            if(standCounter == 10) {
+                spriteNum = 2;
+                standCounter = 0;
             }
         }
-        if (moving == true) {
-                // IF COLLISION IS FALSE, PLAYER CAN MOVE, (BOADER CHECKING FIXED)
-                if(collisionOn == false) {
-                    switch (direction) {
-                    case "up":
-                        if(worldY >0) {
-                            worldY -= speed;                        
-                        }
-                        break;                
-                    case "down":
-                        if(worldY < gp.WorldHeight){
-                            worldY += speed;
-                        }
-                        break;
-                    case "left":
-                        if(worldX >0) {
-                            worldX -= speed;
-                        }
-                        break;
-                    case "right":
-                        if(worldX < gp.WorldWidth){
-                            worldX += speed;
-                        }
-                        break;            
-                    }
-                }
-                spriteCounter++;
-                if(spriteCounter > 8) {
-                    if(spriteNum == 1) {
-                        spriteNum = 2;
-                    }
-                    else if(spriteNum == 2) {
-                        spriteNum = 1;
-                    }
-                    spriteCounter = 0;
-                } 
-                pixelCounter += speed;
-
-                if (pixelCounter >= gp.tileSize) {
-                    moving = false;
-                    pixelCounter = 0;
-                }
-            }            
     }
+
+    if(moving) {
+
+        // CHECK COLLISION EVERY UPDATE
+
+        collisionOn = false;
+
+        gp.cChecker.checkTile(this);
+
+        int objIndex = gp.cChecker.checkObject(this, true);
+        if(objIndex != -1) {
+            pickUpObject(objIndex);
+        }
+
+        int npcIndex = gp.cChecker.checkEntity(this, gp.npc);
+        if(npcIndex != -1) {
+            interactNPC(npcIndex);
+        }
+
+        // MOVEMENT
+        if(!collisionOn) {
+
+            switch(direction) {
+
+                case "up":
+                    worldY -= speed;
+                    break;
+
+                case "down":
+                    worldY += speed;
+                    break;
+
+                case "left":
+                    worldX -= speed;
+                    break;
+
+                case "right":
+                    worldX += speed;
+                    break;
+            }
+
+            spriteCounter++;
+
+            if(spriteCounter > 8) {
+                spriteNum = (spriteNum == 1) ? 2 : 1;
+                spriteCounter = 0;
+            }
+
+            pixelCounter += speed;
+
+            if(pixelCounter >= gp.tileSize) {
+                moving = false;
+                pixelCounter = 0;
+            }
+        }
+        else {
+            moving = false;
+            pixelCounter = 0;
+        }
+    }
+}
+
 
     public void pickUpObject(int i) {
         if(i != -1) {
@@ -170,7 +183,9 @@ public class Player extends Entity{
 
     public void interactNPC(int i){
         if(i != -1) {
-            System.out.println("You bumped into an NPC!");
+            //System.out.println("You bumped into an NPC!");
+            gp.gameState = gp.dialogueState;
+            gp.npc[i].speak();
         }
     }
 
