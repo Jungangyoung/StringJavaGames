@@ -2,6 +2,12 @@
 WorkingOn...
 following tutorials on yt
 
+22.12
+
+optimized dialogue display,
+
+TODO my own font!
+
 21.12
 
 coordinate system do not need collide system do we? (thoughts
