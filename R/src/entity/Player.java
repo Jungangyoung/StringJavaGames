@@ -184,9 +184,12 @@ public void update() {
     public void interactNPC(int i){
         if(i != -1) {
             //System.out.println("You bumped into an NPC!");
+            if(gp.keyH.enterpressed == true) {
             gp.gameState = gp.dialogueState;
             gp.npc[i].speak();
+            }
         }
+        gp.keyH.enterpressed = false;
     }
 
     public void draw(Graphics2D g2) {

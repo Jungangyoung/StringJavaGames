@@ -31,7 +31,7 @@ public class NPC_Momo extends Entity{
     }
 
     public void setDialogue() {
-        dialogues[0] = "(^ö^) I love hanging around here.";
+        dialogues[0] = "(^ö^) \n I love hanging around here.";
         dialogues[1] = "Oh I forgot that I am myself a fish.";
     }
 
@@ -57,25 +57,7 @@ public class NPC_Momo extends Entity{
             }       
     }
     public void speak() {
-        if(dialogues[dialogueIndex] == null) {
-            dialogueIndex = 0;
-        }
-        gp.ui.currentDialogue = dialogues[dialogueIndex];
-        ++dialogueIndex;
-        
-        switch (gp.player.direction) {
-            case "up":
-                direction = "down";
-                break;
-            case "down":
-                direction = "up";
-                break;
-            case "left":
-                direction = "right";
-                break;
-            case "right":
-                direction = "left";
-                break;          
-        }
+        super.speak();
+        //More Addons
     }  
 }

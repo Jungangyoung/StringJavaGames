@@ -28,8 +28,8 @@ public class UI {
     
     public UI(GamePanel gp) {
         this.gp = gp;
-        arial_30 = new Font("Arial", Font.PLAIN, 30);
-        arial_80B = new Font("Arial", Font.BOLD, 80);
+        arial_30 = new Font("Garamond", Font.PLAIN, 30);
+        arial_80B = new Font("Garamond", Font.BOLD, 80);
         OBJ_Key key = new OBJ_Key(gp);
         keyImage = key.image;
     }
@@ -136,7 +136,11 @@ public class UI {
         g2.setFont(g2.getFont().deriveFont(Font.PLAIN, 26F));
         x += gp.tileSize/4;
         y += gp.tileSize/2;
-        g2.drawString(currentDialogue, x, y);
+        for(String line : currentDialogue.split("\n")) {
+            g2.drawString(line, x, y);
+            y += 40;
+        }
+        
     }
 
     public void drawSubWindow(int x, int y, int width, int height) {
