@@ -57,6 +57,10 @@ public class UI {
         g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         g2.setColor(Color.yellow);
 
+        // TITLE STATE
+        if(gp.gameState == gp.titleState) {
+            drawTitleScreen();
+        }
 
         // PLAY STATE
         if(gp.gameState == gp.playState) {
@@ -108,13 +112,16 @@ public class UI {
         }else {
             g2.setFont(g2.getFont().deriveFont(Font.PLAIN, 50F));
             g2.setColor(Color.yellow);
+            /* 
             g2.drawImage(keyImage, gp.tileSize/gp.scale/16, gp.tileSize/gp.scale, gp.tileSize/2, gp.tileSize/2, null);
             g2.drawString("x "+ gp.player.hasKey, gp.tileSize/2, gp.tileSize*2/3);
-            g2.drawString("FPS = "+ gp.liveFPS, gp.tileSize*50/8, gp.tileSize*23/4);
+            */
+            g2.drawString("FPS = "+ gp.liveFPS, gp.tileSize*50/8, gp.tileSize*21/4);
+            
         
             //TIME
             playTime += ((double)1/gp.FPS)/60;
-            g2.drawString("Time:"+ dFormat.format(playTime) + "Min", gp.tileSize*gp.maxScreenCol, gp.tileSize/2 + 2);
+            g2.drawString("Time:"+ dFormat.format(playTime) + "Min", gp.tileSize*200/35, gp.tileSize*23/4);
             
             // MESSAGE
             if(messageOn == true) {
@@ -127,6 +134,28 @@ public class UI {
                 }
             }
         }                 
+    }
+
+    public void drawTitleScreen() {
+        g2.setColor(new Color(60, 130, 90));
+        g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
+
+        // TITLE NAME
+        g2.setFont(g2.getFont().deriveFont(Font.PLAIN, 90F));
+        String text = "String Butter";
+        int x = getXforCenteredText(text);
+        int y = gp.screenHeight/2 - gp.tileSize;
+        g2.setColor(Color.DARK_GRAY);
+        g2.drawString(text, x+gp.tileSize/20, y+gp.tileSize/20);
+        g2.setColor(Color.WHITE);
+        g2.drawString(text, x, y);
+        //player image display
+        x = gp.screenWidth/2 - gp.tileSize*3/4;
+        y += gp.tileSize/2;
+        g2.drawImage(gp.player.left2, x, y, gp.tileSize*3/2, gp.tileSize*3/2, null);
+        //menu
+        //...
+        
     }
 
     public void drawPauseScreen() {
