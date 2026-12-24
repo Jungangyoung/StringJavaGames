@@ -99,42 +99,56 @@ public void update() {
         }
 
         // MOVEMENT
-        if(!collisionOn) {
+        if (!collisionOn) {
 
-            switch(direction) {
+            switch (direction) {
 
                 case "up":
-                    worldY -= speed;
+                    if (worldY >= 0)
+                        worldY -= speed;
+                    else
+                        moving = false;
                     break;
 
                 case "down":
-                    worldY += speed;
+                    if (worldY + speed + gp.tileSize < gp.WorldHeight)
+                        worldY += speed;
+                    else
+                        moving = false;
                     break;
 
                 case "left":
-                    worldX -= speed;
+                    if (worldX>= 0)
+                        worldX -= speed;
+                    else
+                        moving = false;
                     break;
 
                 case "right":
-                    worldX += speed;
+                    if (worldX + speed + gp.tileSize < gp.WorldWidth)
+                        worldX += speed;
+                    else
+                        moving = false;
                     break;
             }
 
-            spriteCounter++;
+            if (moving) {
+                spriteCounter++;
 
-            if(spriteCounter > 8) {
-                spriteNum = (spriteNum == 1) ? 2 : 1;
-                spriteCounter = 0;
+                if (spriteCounter > 8) {
+                    spriteNum = (spriteNum == 1) ? 2 : 1;
+                    spriteCounter = 0;
+                }
+
+                pixelCounter += speed;
+
+                if (pixelCounter >= gp.tileSize) {
+                    moving = false;
+                    pixelCounter = 0;
+                }
             }
 
-            pixelCounter += speed;
-
-            if(pixelCounter >= gp.tileSize) {
-                moving = false;
-                pixelCounter = 0;
-            }
-        }
-        else {
+        } else {
             moving = false;
             pixelCounter = 0;
         }

@@ -18,6 +18,69 @@ public class KeyHandler implements KeyListener{
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
 
+        //TITLE STATE
+        if(gp.gameState == gp.titleState) {
+            if(gp.ui.titleScreenState == 0) {
+                if(code == KeyEvent.VK_UP) {
+                    --gp.ui.commandNum;
+                    if(gp.ui.commandNum < 0) {
+                        gp.ui.commandNum = 2;
+                    }
+                }
+                if(code == KeyEvent.VK_DOWN) {
+                    ++gp.ui.commandNum;
+                    if(gp.ui.commandNum > 2) {
+                        gp.ui.commandNum = 0;
+                    }
+                }
+                if(code == KeyEvent.VK_SPACE) {
+                    if(gp.ui.commandNum == 0) {
+                        gp.ui.titleScreenState = 1;
+                        
+                    }
+                    if(gp.ui.commandNum == 1) {
+                        //load game
+                    }
+                    if(gp.ui.commandNum == 2) {
+                        System.exit(0);
+                    }
+                }
+            }
+            
+            else if(gp.ui.titleScreenState == 1) {
+                if(code == KeyEvent.VK_UP) {
+                    --gp.ui.commandNum;
+                    if(gp.ui.commandNum < 0) {
+                        gp.ui.commandNum = 3;
+                    }
+                }
+                if(code == KeyEvent.VK_DOWN) {
+                    ++gp.ui.commandNum;
+                    if(gp.ui.commandNum > 3) {
+                        gp.ui.commandNum = 0;
+                    }
+                }
+                if(code == KeyEvent.VK_SPACE) {
+                    if(gp.ui.commandNum == 0) {
+                        //
+                        gp.gameState = gp.playState;
+                    }
+                    if(gp.ui.commandNum == 1) {
+                        //
+                        gp.gameState = gp.playState;
+                    }
+                    if(gp.ui.commandNum == 2) {
+                        //
+                        gp.gameState = gp.playState;
+                    }
+                    if(gp.ui.commandNum == 3) {
+                        gp.ui.commandNum = 0; 
+                        gp.ui.titleScreenState = 0;
+                    }
+                }
+            }   
+        }
+
         //PLAYSTATE
         if(gp.gameState == gp.playState) {
             if(code == KeyEvent.VK_UP) {
@@ -37,6 +100,11 @@ public class KeyHandler implements KeyListener{
             }
             if(code == KeyEvent.VK_SPACE) {
                 enterpressed = true;
+            }
+            if(code == KeyEvent.VK_ESCAPE) {
+                gp.ui.titleScreenState = 0;
+                gp.ui.commandNum = 0;
+                gp.gameState = gp.titleState;
             }
             if(code == KeyEvent.VK_T) {
                 if(checkDrawTime == false) {

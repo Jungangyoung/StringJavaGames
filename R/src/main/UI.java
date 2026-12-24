@@ -26,6 +26,10 @@ public class UI {
     int messageCounter = 0;
     public boolean gameFinished = false;
     public String currentDialogue = "";
+    public int commandNum = 0;
+    public int titleScreenState = 0;
+    Color myGreen = new Color(60, 130, 90);
+    //0:First Screen 1: Second Screen
 
     double playTime = 0;
     DecimalFormat dFormat = new DecimalFormat("#0.0");
@@ -137,25 +141,95 @@ public class UI {
     }
 
     public void drawTitleScreen() {
-        g2.setColor(new Color(60, 130, 90));
-        g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
+        if(titleScreenState == 0) {
+            g2.setColor(myGreen);
+            g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
 
-        // TITLE NAME
-        g2.setFont(g2.getFont().deriveFont(Font.PLAIN, 90F));
-        String text = "String Butter";
-        int x = getXforCenteredText(text);
-        int y = gp.screenHeight/2 - gp.tileSize;
-        g2.setColor(Color.DARK_GRAY);
-        g2.drawString(text, x+gp.tileSize/20, y+gp.tileSize/20);
-        g2.setColor(Color.WHITE);
-        g2.drawString(text, x, y);
-        //player image display
-        x = gp.screenWidth/2 - gp.tileSize*3/4;
-        y += gp.tileSize/2;
-        g2.drawImage(gp.player.left2, x, y, gp.tileSize*3/2, gp.tileSize*3/2, null);
-        //menu
-        //...
-        
+            // TITLE NAME
+            g2.setFont(g2.getFont().deriveFont(Font.PLAIN, 90F));
+            String text = "String Butter";
+            int x = getXforCenteredText(text);
+            int y = gp.screenHeight/2 - gp.tileSize*3/2;
+            g2.setColor(Color.DARK_GRAY);
+            g2.drawString(text, x+gp.tileSize/20, y+gp.tileSize/20);
+            g2.setColor(Color.WHITE);
+            g2.drawString(text, x, y);
+            //player image display
+            x = gp.screenWidth/2 - gp.tileSize*3/4;
+            y += gp.tileSize/3;
+            g2.drawImage(gp.player.left2, x, y, gp.tileSize*3/2, gp.tileSize*3/2, null);
+            //menu
+            g2.setFont(g2.getFont().deriveFont(Font.PLAIN,55F));
+            
+            text = "NEW GAME";
+            x = getXforCenteredText(text);
+            y += gp.tileSize*2;
+            g2.drawString(text, x, y);
+            if (commandNum == 0) {
+                g2.drawImage(gp.player.right1, x-gp.tileSize, y-gp.tileSize*2/3, gp.tileSize, gp.tileSize, null);
+            }
+
+            text = "LOAD GAME";
+            x = getXforCenteredText(text);
+            y += gp.tileSize/2;
+            g2.drawString(text, x, y);
+            if (commandNum == 1) {
+                g2.drawImage(gp.player.right1, x-gp.tileSize, y-gp.tileSize*2/3, gp.tileSize, gp.tileSize, null);
+            }
+
+            text = "QUIT GAME";
+            x = getXforCenteredText(text);
+            y += gp.tileSize/2;
+            g2.drawString(text, x, y); 
+            if (commandNum == 2) {
+                g2.drawImage(gp.player.right1, x-gp.tileSize, y-gp.tileSize*2/3, gp.tileSize, gp.tileSize, null);
+            }
+        }
+        else if(titleScreenState == 1) {
+            g2.setColor(myGreen);
+            g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
+            g2.setFont(g2.getFont().deriveFont(50F));
+            g2.setColor(Color.WHITE);
+
+            String text = "Select your Character!";
+            int x = getXforCenteredText(text);
+            int y = gp.screenHeight/2-gp.tileSize*2;
+            g2.drawString(text, x, y);
+
+            text = "Icara";
+            x = getXforCenteredText(text);
+            y += gp.tileSize;
+            g2.drawString(text, x, y);
+            if (commandNum == 0) {
+                g2.drawImage(gp.player.right1, x-gp.tileSize, y-gp.tileSize*2/3, gp.tileSize, gp.tileSize, null);
+            }
+
+            text = "Sonia";
+            x = getXforCenteredText(text);
+            y += gp.tileSize/2;
+            g2.drawString(text, x, y);
+            if (commandNum == 1) {
+                g2.drawImage(gp.player.right1, x-gp.tileSize, y-gp.tileSize*2/3, gp.tileSize, gp.tileSize, null);
+            }
+
+            text = "Catherine";
+            x = getXforCenteredText(text);
+            y += gp.tileSize/2;
+            g2.drawString(text, x, y);
+            if (commandNum == 2) {
+                g2.drawImage(gp.player.right1, x-gp.tileSize, y-gp.tileSize*2/3, gp.tileSize, gp.tileSize, null);
+            }
+
+            text = "BACK";
+            x = getXforCenteredText(text);
+            y += gp.tileSize;
+            g2.drawString(text, x, y);
+            if (commandNum == 3) {
+                g2.drawImage(gp.player.right1, x-gp.tileSize, y-gp.tileSize*2/3, gp.tileSize, gp.tileSize, null);
+            }
+
+
+        }     
     }
 
     public void drawPauseScreen() {
