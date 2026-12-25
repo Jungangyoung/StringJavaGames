@@ -100,6 +100,9 @@ public void update() {
             interactNPC(npcIndex);
         }
 
+        // CHECK EVENT
+        gp.eHandler.checkEvent();
+
         // MOVEMENT
         if (!collisionOn) {
 
@@ -144,7 +147,7 @@ public void update() {
 
                 pixelCounter += speed;
 
-                if (pixelCounter >= gp.tileSize) {
+                if (pixelCounter >= gp.tileSize/2) {
                     moving = false;
                     pixelCounter = 0;
                 }

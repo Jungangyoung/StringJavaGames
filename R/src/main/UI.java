@@ -155,7 +155,7 @@ public class UI {
     }
 
     public void drawPlayerLife() {
-        gp.player.life = 3;//TEST!
+        //gp.player.life = 3;//TEST!
 
         int x = gp.tileSize/4;
         int y = gp.tileSize/8;

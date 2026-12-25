@@ -25,7 +25,7 @@ public class Entity {
     public boolean collisionOn = false;
     public int actionLockCounter = 0;
     int standCounter = 0;
-    boolean moving = false;
+    public boolean moving = false;
     int pixelCounter = 0;
 
     String dialogues[] = new String[20];
@@ -112,7 +112,7 @@ public class Entity {
                 } 
                 pixelCounter += speed;
 
-                if (pixelCounter >= gp.tileSize) {
+                if (pixelCounter >= gp.tileSize/2) {
                     moving = false;
                     pixelCounter = 0;
                 }
