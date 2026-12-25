@@ -1,8 +1,12 @@
 # FeenJava
 WorkingOn...
-following tutorials on yt
 
-24.12
+following tutorials on yt aka"BlueBoy Adventure"
+
+Happy Chrismas
+
+
+24.12.26
 
 Adding Menustates. Fixed CollisionError somehow.
 
