@@ -5,6 +5,9 @@ following tutorials on yt aka"BlueBoy Adventure"
 
 Happy Chrismas
 
+25.12.26
+
+Tilebased movement still need to be improved.
 
 24.12.26
 
