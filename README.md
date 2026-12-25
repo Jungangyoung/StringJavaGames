@@ -8,6 +8,8 @@ Adding Menustates. Fixed CollisionError somehow.
 
 doing experiments.test.
 
+Added HP display, fullfilled menus functions a bit.
+
 Maths.
 
 23.12
