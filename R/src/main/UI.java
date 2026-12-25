@@ -11,15 +11,19 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.text.DecimalFormat;
 
+import object.OBJ_Heart;
+
 //import org.w3c.dom.Text;
 
 import object.OBJ_Key;
+import object.SuperObject;
 
 public class UI {
 
     GamePanel gp;
     Graphics2D g2;
     Font myFont;
+    BufferedImage heart_empty, heart_half, heart_full;
     BufferedImage keyImage;
     public boolean messageOn = false;
     public String message = "";
@@ -47,8 +51,16 @@ public class UI {
         } catch (IOException e) {
             e.printStackTrace();
         }
+
+        //CREATE HUD OBJECTS
         OBJ_Key key = new OBJ_Key(gp);
         keyImage = key.image;
+
+        SuperObject heart = new OBJ_Heart(gp);
+        heart_empty = heart.image;
+        heart_half = heart.image2;
+        heart_full = heart.image3;
+        
     }
 
     public void showMessage(String text) {
@@ -68,14 +80,16 @@ public class UI {
 
         // PLAY STATE
         if(gp.gameState == gp.playState) {
-
+            drawPlayerLife();
         }
         // PAUSE STATE
         if(gp.gameState == gp.pauseState) {
+            drawPlayerLife();
             drawPauseScreen();
         }
         // DIALOGUE STATE
         if(gp.gameState == gp.dialogueState) {
+            drawPlayerLife();
             drawDialogueScreen();
         }
         if(gameFinished == true) {
@@ -138,6 +152,34 @@ public class UI {
                 }
             }
         }                 
+    }
+
+    public void drawPlayerLife() {
+        gp.player.life = 3;//TEST!
+
+        int x = gp.tileSize/4;
+        int y = gp.tileSize/8;
+        int i = 0;
+        //DRAW MAX HEARTS
+        while(i < gp.player.maxLife/2) {
+            g2.drawImage(heart_empty, x, y, gp.tileSize/2, gp.tileSize/2, null);
+            ++i;
+            x += gp.tileSize/2;
+        }
+        //(RESET)
+        x = gp.tileSize/4;
+        y = gp.tileSize/8;
+        i = 0;
+        // DRAW CURRENT HEART
+        while (i < gp.player.life) {
+            g2.drawImage(heart_half, x, y, gp.tileSize/2, gp.tileSize/2, null);
+            ++i;
+            if(i < gp.player.life) {
+                g2.drawImage(heart_full, x, y, gp.tileSize/2, gp.tileSize/2, null); 
+            }
+            ++i;
+            x += gp.tileSize/2;//brilliant algorithms!
+        }
     }
 
     public void drawTitleScreen() {
