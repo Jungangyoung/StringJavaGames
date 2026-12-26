@@ -32,7 +32,7 @@ public class UI {
     public String currentDialogue = "";
     public int commandNum = 0;
     public int titleScreenState = 0;
-    Color myGreen = new Color(60, 130, 90);
+    public Color myGreen = new Color(60, 130, 90);
     //0:First Screen 1: Second Screen
 
     double playTime = 0;
@@ -69,6 +69,7 @@ public class UI {
     }
     public void draw(Graphics2D g2) {
         this.g2 = g2;
+        
         g2.setFont(myFont);
         g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         g2.setColor(Color.yellow);
@@ -184,7 +185,7 @@ public class UI {
 
     public void drawTitleScreen() {
         if(titleScreenState == 0) {
-            g2.setColor(myGreen);
+            g2.setColor(Color.BLACK);
             g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
 
             // TITLE NAME
@@ -228,7 +229,7 @@ public class UI {
             }
         }
         else if(titleScreenState == 1) {
-            g2.setColor(myGreen);
+            g2.setColor(Color.BLACK);
             g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
             g2.setFont(g2.getFont().deriveFont(50F));
             g2.setColor(Color.WHITE);

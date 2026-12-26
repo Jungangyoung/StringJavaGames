@@ -1,7 +1,6 @@
 package tile;
 
 import java.awt.Graphics2D;
-//import java.awt.image.BufferedImage;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -77,6 +76,7 @@ public class TileManager {
     }
 
     public void draw(Graphics2D g2) {
+        
         //g2.drawImage(tile[0].image, 0, 0, gp.tileSize, gp.tileSize, null);
         //g2.drawImage(tile[1].image, 96, 0, gp.tileSize, gp.tileSize, null);
         int worldCol = 0;

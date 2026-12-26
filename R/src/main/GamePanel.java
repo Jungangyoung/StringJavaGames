@@ -162,6 +162,10 @@ public class GamePanel extends JPanel implements Runnable{
         if(gameState == titleState) {
             ui.draw(g2);
         } else {
+            //clr
+            g2.setColor(ui.myGreen);//TODO let it work
+            g2.fillRect(0, 0, screenWidth, screenHeight);
+            
             //TILE
             tileM.draw(g2);
             

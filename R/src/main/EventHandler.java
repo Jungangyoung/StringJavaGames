@@ -13,8 +13,8 @@ public class EventHandler {
 
         //eventRect = new EventRect[gp.maxWorldCol][gp.maxScreenRow];
 
-        int col = 0;
-        int row = 0;
+        //int col = 0;
+        //int row = 0;
 
         eventRect = new Rectangle();
         eventRect.x = 1;
