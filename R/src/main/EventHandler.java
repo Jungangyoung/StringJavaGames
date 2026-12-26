@@ -6,9 +6,15 @@ public class EventHandler {
     GamePanel gp;
     Rectangle eventRect;
     int eventRectDefaultX, eventRectDefaultY;
+    //EventRect eventRect[][];
 
     public EventHandler(GamePanel gp) {
         this.gp = gp;
+
+        //eventRect = new EventRect[gp.maxWorldCol][gp.maxScreenRow];
+
+        int col = 0;
+        int row = 0;
 
         eventRect = new Rectangle();
         eventRect.x = 1;
@@ -22,10 +28,25 @@ public class EventHandler {
     public void checkEvent() {
         if(hit(22,21, "any") == true) {
             // event happens
-            gp.player.worldX -= 96;
-            gp.player.worldY -= 96;
             gp.player.moving = false;
             damagePit(gp.dialogueState);
+            gp.player.worldX = gp.tileSize * 20;//init position
+            gp.player.worldY = gp.tileSize * 21;
+        }
+
+        if(hit(22, 23, "any") == true) {
+            if(gp.keyH.spacepressed == true) {
+                gp.player.moving = false;
+                healingPool(gp.dialogueState); 
+                gp.player.worldX = gp.tileSize * 20;
+                gp.player.worldY = gp.tileSize * 21;
+            }
+        }
+
+        if(hit(22,25, "any") == true) {
+            // event happens
+            gp.player.moving = false;
+            teleport(gp.dialogueState);
         }
     }
 
@@ -52,9 +73,26 @@ public class EventHandler {
         return hit;
     }
 
+    public void teleport(int gameState) {
+        gp.gameState = gameState;
+        gp.ui.currentDialogue = "You magically get teleported";
+        gp.player.worldX = gp.tileSize * 1;
+        gp.player.worldY = gp.tileSize * 1;
+    }
+
     public void damagePit(int gameState) {
         gp.gameState = gameState;
         gp.ui.currentDialogue = "You get into a visible pit?";
         gp.player.life -= 1;
+    }
+
+    public void healingPool(int gameState) {
+
+        //if(gp.keyH.spacepressed == true) {
+            gp.gameState = gameState;
+            gp.ui.currentDialogue = "You get healed";
+            gp.player.life += 1;
+        //}
+        
     }
 }

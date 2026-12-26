@@ -6,7 +6,8 @@ import java.awt.event.KeyListener;
 public class KeyHandler implements KeyListener{
     
     GamePanel gp;
-    public boolean upPressed, downPressed, leftPressed, rightPressed, enterpressed;
+    public boolean upPressed, downPressed, leftPressed, rightPressed;
+    public boolean spacepressed;
     //[DEBUG]
     boolean checkDrawTime = false;
 
@@ -99,7 +100,7 @@ public class KeyHandler implements KeyListener{
                 gp.gameState = gp.pauseState;
             }
             if(code == KeyEvent.VK_SPACE) {
-                enterpressed = true;
+                spacepressed = true;
             }
             if(code == KeyEvent.VK_ESCAPE) {
                 gp.ui.titleScreenState = 0;

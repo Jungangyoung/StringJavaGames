@@ -50,7 +50,7 @@ public class Player extends Entity{
 
     
     
-public void update() {
+public void update() {// alining with the tilebased movement! TODOTODO
 
     if(!moving) {
 
@@ -102,7 +102,7 @@ public void update() {
 
         // CHECK EVENT
         gp.eHandler.checkEvent();
-
+        gp.keyH.spacepressed = false;
         // MOVEMENT
         if (!collisionOn) {
 
@@ -203,12 +203,12 @@ public void update() {
     public void interactNPC(int i){
         if(i != -1) {
             //System.out.println("You bumped into an NPC!");
-            if(gp.keyH.enterpressed == true) {
-            gp.gameState = gp.dialogueState;
-            gp.npc[i].speak();
+            if(gp.keyH.spacepressed == true) {
+                gp.gameState = gp.dialogueState;
+                gp.npc[i].speak();
             }
         }
-        gp.keyH.enterpressed = false;
+        
     }
 
     public void draw(Graphics2D g2) {
