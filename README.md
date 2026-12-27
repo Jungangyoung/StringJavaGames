@@ -5,6 +5,10 @@ following tutorials on yt aka"BlueBoy Adventure"
 
 Happy Chrismas
 
+27.12.26
+
+Changed game settings to let it be software rendered
+
 25.12.26
 
 Tilebased movement still need to be improved.
