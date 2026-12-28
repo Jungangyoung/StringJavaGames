@@ -5,6 +5,10 @@ following tutorials on yt aka"BlueBoy Adventure"
 
 Happy Chrismas
 
+28.12.26
+
+Keep learning.
+
 27.12.26
 
 Changed game settings to let it be software rendered
