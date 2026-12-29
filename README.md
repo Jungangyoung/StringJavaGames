@@ -9,6 +9,7 @@ Happy Chrismas
 
 Keep learning.
 
+compared java to c++ interesting!
 27.12.26
 
 Changed game settings to let it be software rendered
