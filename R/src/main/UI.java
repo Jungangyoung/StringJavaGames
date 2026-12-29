@@ -11,12 +11,13 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.text.DecimalFormat;
 
+import entity.Entity;
 import object.OBJ_Heart;
 
 //import org.w3c.dom.Text;
 
 import object.OBJ_Key;
-import object.SuperObject;
+
 
 public class UI {
 
@@ -56,7 +57,7 @@ public class UI {
         OBJ_Key key = new OBJ_Key(gp);
         keyImage = key.image;
 
-        SuperObject heart = new OBJ_Heart(gp);
+        Entity heart = new OBJ_Heart(gp);
         heart_empty = heart.image;
         heart_half = heart.image2;
         heart_full = heart.image3;

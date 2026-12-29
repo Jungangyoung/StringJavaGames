@@ -1,21 +1,14 @@
 package object;
 
-import java.io.IOException;
-
-import javax.imageio.ImageIO;
-
+import entity.Entity;
 import main.GamePanel;
 
-public class OBJ_Crystal extends SuperObject{
-    GamePanel gp;
+public class OBJ_Crystal extends Entity{
+    
     public OBJ_Crystal(GamePanel gp) {
-
+        super(gp);
         name = "Crystal";
-        try {
-            image = ImageIO.read(getClass().getResourceAsStream("/resources/img/objects/crystal.png"));
-            uTool.scaleImage(image, gp.tileSize, gp.tileSize);
-        }catch(IOException e) {
-            e.printStackTrace();
-        }
+        up1 = setup("/objects/crystal");
+        
     }
 }
