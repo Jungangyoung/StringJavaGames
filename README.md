@@ -15,6 +15,8 @@ compare Java to go, also interesting!!!
 
 Battle with the export system, default is already good...
 
+windows cache and the java versions...asked chatgpt for help, but it sometimes wasted my time...though thank it.
+
 27.12.26
 
 Changed game settings to let it be software rendered
