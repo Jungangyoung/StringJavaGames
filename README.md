@@ -1,4 +1,4 @@
-# FeenJava
+# Remedy
 WorkingOn...
 
 following tutorials on yt aka"BlueBoy Adventure"
