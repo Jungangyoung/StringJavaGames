@@ -12,6 +12,9 @@ Keep learning.
 compared java to c++ interesting!
 
 compare Java to go, also interesting!!! 
+
+Battle with the export system, default is already good...
+
 27.12.26
 
 Changed game settings to let it be software rendered
