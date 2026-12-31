@@ -1,14 +1,12 @@
-
 package main;
 
 import javax.swing.JFrame;
 import javax.swing.ImageIcon;
-import java.awt.Image;
 import java.net.URL;
 
 public class App {
     public static void main(String[] args) throws Exception {
-
+        
         System.setProperty("sun.java2d.d3d", "false");
         System.setProperty("sun.java2d.noddraw", "true");
         System.setProperty("sun.java2d.opengl", "false");

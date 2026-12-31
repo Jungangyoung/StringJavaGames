@@ -91,15 +91,16 @@ public void update() {// alining with the tilebased movement! TODOTODO
         gp.cChecker.checkTile(this);
 
         int objIndex = gp.cChecker.checkObject(this, true);
-        if(objIndex != -1) {
-            pickUpObject(objIndex);
-        }
+        interactObject(objIndex);
+        
 
-        int npcIndex = gp.cChecker.checkEntity(this, gp.npc);
-        if(npcIndex != -1) {
-            interactNPC(npcIndex);
-        }
-
+        int npcIndex = gp.cChecker.checkEntity(this, gp.npc);    
+        interactNPC(npcIndex);
+        
+        // CHECK MONSTER COLLISION
+        int monsterIndex = gp.cChecker.checkEntity(this, gp.monster);
+        interactMonster(monsterIndex);
+        
         // CHECK EVENT
         gp.eHandler.checkEvent();
         gp.keyH.spacepressed = false;
@@ -158,10 +159,18 @@ public void update() {// alining with the tilebased movement! TODOTODO
             pixelCounter = 0;
         }
     }
+    // invincible Counter no matter player moving or not!
+    if(invincible) {
+        ++invicibleCounter;
+        if(invicibleCounter >= 60) {
+            invincible = false;
+            invicibleCounter = 0;
+        }
+    }
 }
 
 
-    public void pickUpObject(int i) {
+    public void interactObject(int i) {
         if(i != -1) {
             //gp.obj[i] = null;
             String objectName = gp.obj[i].name;
@@ -200,15 +209,23 @@ public void update() {// alining with the tilebased movement! TODOTODO
         }
     }
 
-    public void interactNPC(int i){
+    public void interactNPC(int i) {
         if(i != -1) {
             //System.out.println("You bumped into an NPC!");
             if(gp.keyH.spacepressed == true) {
                 gp.gameState = gp.dialogueState;
                 gp.npc[i].speak();
             }
+        }   
+    }
+
+    public void interactMonster(int i) {
+        if(i != -1) {
+            if(!invincible) {
+                life -= 1;
+                invincible = true;
+            }
         }
-        
     }
 
     public void draw(Graphics2D g2) {
