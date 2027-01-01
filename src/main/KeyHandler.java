@@ -9,7 +9,7 @@ public class KeyHandler implements KeyListener{
     public boolean upPressed, downPressed, leftPressed, rightPressed;
     public boolean spacepressed;
     //[DEBUG]
-    boolean checkDrawTime = false;
+    public boolean checkDrawTime = false;
 
     public KeyHandler(GamePanel gp) {
         this.gp = gp;
@@ -107,6 +107,7 @@ public class KeyHandler implements KeyListener{
                 gp.ui.commandNum = 0;
                 gp.gameState = gp.titleState;
             }
+            
             if(code == KeyEvent.VK_T) {
                 if(checkDrawTime == false) {
                     checkDrawTime = true;

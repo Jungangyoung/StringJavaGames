@@ -1,5 +1,8 @@
 package entity;
 
+import java.awt.AlphaComposite;
+import java.awt.Color;
+import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 
@@ -268,9 +271,20 @@ public void update() {// alining with the tilebased movement! TODOTODO
                 }           
                 break;
         }
-        g2.drawImage(image, screenX, screenY, null);
 
+        if(invincible) {
+            g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.3f));
+        }
+        g2.drawImage(image, screenX, screenY, null);
+        g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1f));// Reset Alpha
         //g2.setColor(Color.yellow); //draw the collisionShape
         //g2.drawRect(screenX + solidArea.x, screenY + solidArea.y, solidArea.width, solidArea.height);
+
+        // DEBUG
+        if(gp.keyH.checkDrawTime) {
+            g2.setFont(new Font("Arial", Font.PLAIN, 26));
+            g2.setColor(Color.CYAN);
+            g2.drawString("invincible:"+invicibleCounter, 10, 200);
+        }
     }
 }

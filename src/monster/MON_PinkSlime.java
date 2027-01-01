@@ -9,6 +9,7 @@ public class MON_PinkSlime extends Entity {
 
     public MON_PinkSlime(GamePanel gp) {
         super(gp);
+        type = 2;
         name = "Pink Slime";
         speed = 1;
         maxLife = 4;
